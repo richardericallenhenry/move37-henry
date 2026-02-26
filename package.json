@@ -1,0 +1,26 @@
+{
+  "name": "move37-app",
+  "version": "1.0.0",
+  "description": "Self-contained app package for move37.fun/h/",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/start-all.js",
+    "start:api": "node api/server.js",
+    "start:frontend": "node frontend/server.js",
+    "dev": "NODE_ENV=development node scripts/start-all.js",
+    "lint": "echo 'Add eslint when ready'"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "http-proxy-middleware": "^3.0.3",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>move37 - Dashboard</title>
+  <link rel="stylesheet" href="/h/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>move37</h1>
+      <nav>
+        <a href="/h/">Home</a>
+        <a href="/h/dashboard" class="active">Dashboard</a>
+      </nav>
+    </header>
+    <main>
+      <h2>Dashboard</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>API Health</h3>
+          <div id="health-status" class="status-indicator">Checking...</div>
+          <pre id="health-data"></pre>
+        </div>
+        <div class="card">
+          <h3>Echo Test</h3>
+          <form id="echo-form">
+            <textarea id="echo-input" rows="3" placeholder='{"key": "value"}'></textarea>
+            <button type="submit">Send POST /h/api/echo</button>
+          </form>
+          <pre id="echo-response"></pre>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>&copy; 2026 move37 &mdash; All routes under <code>/h/</code></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      // Health check
+      async function checkHealth() {
+        const el = document.getElementById('health-status');
+        const dataEl = document.getElementById('health-data');
+        try {
+          const res = await fetch('/h/api/hello');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          el.textContent = 'Healthy';
+          el.className = 'status-indicator ok';
+          dataEl.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          el.textContent = 'Down';
+          el.className = 'status-indicator err';
+          dataEl.textContent = err.message;
+        }
+      }
+      checkHealth();
+      setInterval(checkHealth, 15000);
+
+      // Echo form
+      document.getElementById('echo-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const input = document.getElementById('echo-input').value;
+        const responseEl = document.getElementById('echo-response');
+        try {
+          let body;
+          try {
+            body = JSON.parse(input || '{}');
+          } catch {
+            body = { raw: input };
+          }
+          const res = await fetch('/h/api/echo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json();
+          responseEl.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          responseEl.textContent = 'Error: ' + err.message;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

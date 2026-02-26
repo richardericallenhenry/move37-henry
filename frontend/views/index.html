@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>move37</title>
+  <link rel="stylesheet" href="/h/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>move37</h1>
+      <nav>
+        <a href="/h/">Home</a>
+        <a href="/h/dashboard">Dashboard</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <h2>Welcome</h2>
+        <p>Self-contained application running on <code>move37.fun/h/</code></p>
+      </section>
+      <section class="status-panel">
+        <h3>API Status</h3>
+        <div id="api-status" class="status-indicator">Checking...</div>
+        <pre id="api-response"></pre>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2026 move37 &mdash; All routes under <code>/h/</code></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const statusEl = document.getElementById('api-status');
+      const responseEl = document.getElementById('api-response');
+
+      async function checkApi() {
+        try {
+          const res = await fetch('/h/api/hello');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          statusEl.textContent = 'Connected';
+          statusEl.classList.add('ok');
+          responseEl.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          statusEl.textContent = 'Unavailable';
+          statusEl.classList.add('err');
+          responseEl.textContent = err.message;
+        }
+      }
+
+      checkApi();
+      setInterval(checkApi, 30000);
+    })();
+  </script>
+</body>
+</html>
